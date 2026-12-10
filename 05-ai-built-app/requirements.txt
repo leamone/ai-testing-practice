@@ -1,0 +1,5 @@
+pytest
+pytest-playwright
+axe-playwright-python
+pydantic
+pillow

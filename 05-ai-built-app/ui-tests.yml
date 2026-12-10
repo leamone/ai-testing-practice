@@ -1,0 +1,22 @@
+# Put this file in your repo at: .github/workflows/ui-tests.yml
+name: UI tests for the AI-built tracking app
+
+on: [push, workflow_dispatch]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 05-ai-built-app
+    env:
+      APP_URL: ${{ vars.APP_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      # visual tests are skipped in CI: screenshots on Linux differ from your Windows baselines
+      - run: pytest -m "not visual" -v
