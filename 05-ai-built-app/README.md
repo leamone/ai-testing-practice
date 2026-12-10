@@ -40,11 +40,10 @@ I added a few extra instructions to make the app **testable**: fixed demo data, 
 | 1 | Built and published the app with an AI builder | Lovable |
 | 2 | Wrote a test strategy: features, risks and an input taxonomy | `TEST_STRATEGY.md` |
 | 3 | Automated UI tests with Playwright, one per taxonomy row | `tests/test_tracking_ui.py` |
-| 4 | API tests for status codes and data shape (Pydantic) | `tests/test_api.py` |
 | 5 | Accessibility checks with axe-core | `tests/test_accessibility.py` |
-| 5 | Visual comparison against approved screenshots | `tests/test_visual.py` |
-| 6 | Tests run automatically in GitHub Actions on every push | `.github/workflows/ui-tests.yml` |
-| 7 | Regression experiment: asked the AI for dark mode, re-ran everything | Results below |
+| 4 | Visual comparison against approved screenshots | `tests/test_visual.py` |
+| 5 | Tests run automatically in GitHub Actions on every push | `.github/workflows/ui-tests.yml` |
+| 6 | Regression experiment: asked the AI for dark mode, re-ran everything | Results below |
 
 ---
 
@@ -77,7 +76,7 @@ I grouped the possible inputs into classes (equivalence partitioning) and tested
 | **Visual** | The page looks the same as the approved screenshot | Playwright screenshots + Pillow |
 | **CI** | All of the above (except visual) run automatically on every push | GitHub Actions |
 
-Visual tests run only on my laptop: screenshots from GitHub's Linux machines look slightly different from Windows ones, which would cause false failures.
+API Testes are removed as I don't have real backend right now. 
 
 ---
 
@@ -148,6 +147,3 @@ If `APP_URL` is not set, the tests stop immediately with a message.
 
 The first run of the visual tests saves baseline screenshots in `tests/baselines/`. Later runs compare against them. When a visual test fails, it saves `-actual.png` (the new screenshot) and `-diff.png` (what changed) next to the baseline, so you can see the difference. These temporary files are not committed (see `.gitignore`). To approve a new look on purpose, delete the baseline and run again.
 
-API tests stay skipped unless `API_URL` is set (see `tests/test_api.py`).
-
----
