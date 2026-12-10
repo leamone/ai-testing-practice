@@ -1,0 +1,40 @@
+# Put this file in your repo at: .github/workflows/automation-tests.yml
+name: Automation basics (demo sites)
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+  checks: write          # needed to publish the test report on GitHub
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 06-automation-basics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+
+      # -n 4 = run tests in parallel on 4 workers (pytest-xdist)
+      # --junitxml = write a JUnit XML report
+      - name: Run tests
+        run: python -m pytest -n 4 -v --junitxml=report.xml
+
+      - name: Upload JUnit report
+        if: always()       # also when tests fail
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-report
+          path: 06-automation-basics/report.xml
+
+      - name: Publish test report
+        if: always()
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: 06-automation-basics/report.xml
